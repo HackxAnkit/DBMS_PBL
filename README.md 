@@ -1,0 +1,134 @@
+Bank Simulation Web Application
+
+This is a full-stack web application that provides a complete admin panel for a bank simulation. It includes a Python backend API, a MySQL database, and an HTML/Tailwind CSS frontend.
+
+The application allows you to:
+
+View, add, and manage customers.
+
+View and add bank branches.
+
+View and add customer accounts.
+
+View and add transactions.
+
+View and add loans.
+
+Project Structure
+
+The project is organized into three main parts:
+
+bank_project/
+├── backend/
+│   ├── venv/
+│   ├── bank_simul.py       # The Python Flask API server
+|   ├── hash_passwords.py  # Script to hash passwords
+│   └── requirements.txt    # Python dependencies
+│
+├── frontend/
+│   └── bank_simulation_ui.html # The HTML/CSS/JS user interface
+|   └── customer_portal.html  # The customer portal interface
+|   └── login.html            # The login page
+│
+├── database/
+│   └── bank_Simul_sqql.sql   # The MySQL database schema and sample data
+│
+└── README.md                 # This file
+
+
+Setup and Installation
+
+Follow these steps to set up and run the project on your local machine.
+
+Prerequisites
+
+Python 3: Make sure you have Python 3 installed (python3 --version).
+
+MySQL Server: You must have a MySQL server (like MySQL Community Server, XAMPP, or MAMP) installed and running.
+
+Step 1: Set Up the Database
+
+Log in to your MySQL server as the root user.
+
+Create the database named bank_simulation.
+
+CREATE DATABASE bank_simulation;
+
+
+Navigate to your bank_project folder in your terminal and run the SQL script to create all the tables and insert the sample data.
+
+# Make sure you are in the bank_project directory
+mysql -u root -p bank_simulation < database/bank_Simul_sqql.sql
+
+
+You will be prompted to enter your MySQL root password.
+
+Step 2: Set Up the Backend (Python API)
+
+Navigate into the backend folder:
+
+cd backend
+
+
+Create a Python virtual environment:
+
+python3 -m venv venv
+
+
+Activate the virtual environment:
+
+macOS/Linux:
+
+source venv/bin/activate
+
+
+Windows:
+
+venv\Scripts\activate
+
+
+Install the required Python libraries:
+
+pip install -r requirements.txt
+
+
+(If you haven't created requirements.txt yet, just run:
+pip install flask flask-cors mysql-connector-python)
+
+IMPORTANT: Open backend/bank_simul.py in a text editor and update the password='6524' line to match your actual MySQL root password.
+
+Step 3: Set Up the Frontend
+
+No setup is required. The frontend/bank_simulation_ui.html file is ready to be opened in a browser.
+
+How to Run the Application
+
+You must have both the backend server and the frontend file open.
+
+1. Run the Backend Server
+
+Make sure you are in the bank_project/backend directory.
+
+Make sure your virtual environment (venv) is activated.
+
+Run the Python script:
+
+python bank_simul.py
+
+
+Your terminal will show that the server is running, like this:
+
+ * Serving Flask app 'bank_simul'
+ * Running on [http://127.0.0.1:5000](http://127.0.0.1:5000)
+(Press CTRL+C to quit)
+
+
+Leave this terminal running.
+
+2. Open the Frontend UI
+
+Navigate to the bank_project/frontend folder on your computer.
+
+Double-click the bank_simulation_ui.html file to open it in your web browser (like Chrome, Firefox, or Safari).
+
+The application will load, and the JavaScript in the HTML file will fetch all the data from your running Python server and display it in the tables. You can now use the UI to view and add new data.

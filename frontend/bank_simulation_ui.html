@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Simulation Admin Panel</title>
+    <!-- Load Tailwind CSS from CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use Inter font family -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Include an icon library (Heroicons via CDN) -->
+    <script type="module" src="https://unpkg.com/heroicons@2.1.3/24/outline/index.js"></script>
+    <style>
+        /* Apply Inter font as the default */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar for aesthetics */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9; /* gray-100 */
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8; /* gray-400 */
+            border-radius: 6px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b; /* gray-500 */
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar Navigation -->
+        <nav class="w-64 bg-white shadow-lg flex flex-col fixed h-full z-10">
+            <div class="flex items-center justify-center h-20 shadow-md">
+                <svg class="h-8 w-8 text-indigo-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M8.25 12.75h7.5M8.25 12.75a4.5 4.5 0 0 1-4.5-4.5v-1.5a4.5 4.5 0 0 1 4.5-4.5h7.5a4.5 4.5 0 0 1 4.5 4.5v1.5a4.5 4.5 0 0 1-4.5 4.5M3.75 12.75h16.5M3.75 12.75a4.5 4.5 0 0 0-4.5 4.5v1.5a4.5 4.5 0 0 0 4.5 4.5h16.5a4.5 4.5 0 0 0 4.5-4.5v-1.5a4.5 4.5 0 0 0-4.5-4.5" />
+                </svg>
+                <h1 class="text-2xl font-bold text-gray-800 ml-3">MyBank</h1>
+            </div>
+            <ul class="flex flex-col py-4 space-y-1">
+                <!-- Navigation Items -->
+                <li class="px-5">
+                    <a href="#" class="nav-link flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-indigo-600 hover:text-indigo-600 bg-indigo-100 rounded-lg" data-page="dashboard">
+                        <span class="inline-flex items-center justify-center h-12 w-12 text-lg">
+                            <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5m-16.5 3.75h16.5M3.75 19.5h16.5M5.625 4.5h12.75a1.875 1.875 0 0 1 0 3.75H5.625a1.875 1.875 0 0 1 0-3.75Z" /></svg>
+                        </span>
+                        <span class="text-sm font-medium">Dashboard</span>
+                    </a>
+                </li>
+                <li class="px-5">
+                    <a href="#" class="nav-link flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-600 hover:text-indigo-600 rounded-lg" data-page="customers">
+                        <span class="inline-flex items-center justify-center h-12 w-12 text-lg">
+                            <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m-7.22 5.728a3 3 0 0 1-4.682-2.72 9.094 9.094 0 0 1 3.741-.479m7.22 5.728v-5.728m-7.22 0v5.728m0 0a3 3 0 0 1-3.741-2.24m3.741 2.24a3 3 0 0 0 3.741-2.24m-3.741 2.24 3.741 2.24M12 18.75a3 3 0 0 1-3.741-2.24m3.741 2.24a3 3 0 0 0 3.741-2.24M12 18.75v-5.728m0 0a3 3 0 0 1 3.741-2.24M12 13.022a3 3 0 0 0-3.741-2.24m3.741 2.24v-5.728m0 0a3 3 0 0 1-3.741-2.24M12 7.292a3 3 0 0 0 3.741-2.24M12 7.292V4.5m0 2.792a3 3 0 0 1-3.741-2.24m3.741 2.24a3 3 0 0 0 3.741-2.24m-3.741 2.24V4.5m-3.741 2.792a3 3 0 0 1-3.741-2.24m3.741 2.24V4.5" /></svg>
+                        </span>
+                        <span class="text-sm font-medium">Customers</span>
+                    </a>
+                </li>
+                <li class="px-5">
+                    <a href="#" class="nav-link flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-600 hover:text-indigo-600 rounded-lg" data-page="branches">
+                        <span class="inline-flex items-center justify-center h-12 w-12 text-lg">
+                            <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 21v-7.5a.75.75 0 0 1 .75-.75h3a.75.75 0 0 1 .75.75V21m-4.5 0H2.25a.75.75 0 0 1-.75-.75V10.5a.75.75 0 0 1 .75-.75h19.5a.75.75 0 0 1 .75.75v9.75a.75.75 0 0 1-.75.75H13.5m-4.5 0V9a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75v12m5.25 0V9a.75.75 0 0 0-.75-.75H5.25a.75.75 0 0 0-.75.75v12m5.25 0h-5.25" /></svg>
+                        </span>
+                        <span class="text-sm font-medium">Branches</span>
+                    </a>
+                </li>
+                <li class="px-5">
+                    <a href="#" class="nav-link flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-600 hover:text-indigo-600 rounded-lg" data-page="accounts">
+                        <span class="inline-flex items-center justify-center h-12 w-12 text-lg">
+                            <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h6m-6 2.25h6M16.5 16.5h6m-6 2.25h6m-6 2.25h6M16.5 13.5h6m-6-3.75h6m-19.5 0h19.5c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H2.25c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z" /></svg>
+                        </span>
+                        <span class="text-sm font-medium">Accounts</span>
+                    </a>
+                </li>
+                <li class="px-5">
+                    <a href="#" class="nav-link flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-600 hover:text-indigo-600 rounded-lg" data-page="transactions">
+                        <span class="inline-flex items-center justify-center h-12 w-12 text-lg">
+                            <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0 0 11.667 0l3.181-3.183m-4.993-4.992v4.992m0 0h-4.992m4.992 0l-3.181-3.183a8.25 8.25 0 0 0-11.667 0l-3.181 3.183" /></svg>
+                        </span>
+                        <span class="text-sm font-medium">Transactions</span>
+                    </a>
+                </li>
+                <li class="px-5">
+                    <a href="#" class="nav-link flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-600 hover:text-indigo-600 rounded-lg" data-page="loans">
+                        <span class="inline-flex items-center justify-center h-12 w-12 text-lg">
+                            <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818.879.659c.171.127.38.19.59.19h.09a1.65 1.65 0 0 0 1.056-.47l.256-.24c.34-.323.754-.5 1.192-.5h.091c.438 0 .852.177 1.192.5l.256.24c.27.253.629.47 1.056.47h.09c.21 0 .419-.063.59-.19l.879-.659M12 6a2.25 2.25 0 0 0-2.25 2.25v1.5a2.25 2.25 0 0 0 2.25 2.25m0-2.25a2.25 2.25 0 0 1 2.25-2.25v-1.5a2.25 2.25 0 0 1-2.25-2.25M12 6a2.25 2.25 0 0 0-2.25 2.25v1.5a2.25 2.25 0 0 0 2.25 2.25m0-2.25a2.25 2.25 0 0 1 2.25-2.25v-1.5a2.25 2.25 0 0 1-2.25-2.25" /></svg>
+                        </span>
+                        <span class="text-sm font-medium">Loans</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        
+        <!-- Main Content Area -->
+        <main class="ml-64 flex-1 overflow-y-auto p-8">
+            <!-- Header -->
+            <header class="mb-8">
+                <h1 id="page-title" class="text-3xl font-bold text-gray-800">Dashboard</h1>
+            </header>
+
+            <!-- Page Content -->
+            <div id="page-content">
+                
+                <!-- Dashboard Page -->
+                <div id="dashboard-page" class="page-content-item space-y-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <div class="flex items-center">
+                                <div class="p-3 bg-indigo-100 rounded-full">
+                                    <svg class="h-6 w-6 text-indigo-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m-7.22 5.728a3 3 0 0 1-4.682-2.72 9.094 9.094 0 0 1 3.741-.479m7.22 5.728v-5.728m-7.22 0v5.728m0 0a3 3 0 0 1-3.741-2.24m3.741 2.24a3 3 0 0 0 3.741-2.24m-3.741 2.24 3.741 2.24M12 18.75a3 3 0 0 1-3.741-2.24m3.741 2.24a3 3 0 0 0 3.741-2.24M12 18.75v-5.728m0 0a3 3 0 0 1 3.741-2.24M12 13.022a3 3 0 0 0-3.741-2.24m3.741 2.24v-5.728m0 0a3 3 0 0 1-3.741-2.24M12 7.292a3 3 0 0 0 3.741-2.24M12 7.292V4.5m0 2.792a3 3 0 0 1-3.741-2.24m3.741 2.24a3 3 0 0 0 3.741-2.24m-3.741 2.24V4.5m-3.741 2.792a3 3 0 0 1-3.741-2.24m3.741 2.24V4.5" /></svg>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm font-medium text-gray-500">Total Customers</p>
+                                    <p id="total-customers" class="text-2xl font-bold text-gray-800">...</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <div class="flex items-center">
+                                <div class="p-3 bg-green-100 rounded-full">
+                                    <svg class="h-6 w-6 text-green-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 21v-7.5a.75.75 0 0 1 .75-.75h3a.75.75 0 0 1 .75.75V21m-4.5 0H2.25a.75.75 0 0 1-.75-.75V10.5a.75.75 0 0 1 .75-.75h19.5a.75.75 0 0 1 .75.75v9.75a.75.75 0 0 1-.75.75H13.5m-4.5 0V9a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75v12m5.25 0V9a.75.75 0 0 0-.75-.75H5.25a.75.75 0 0 0-.75.75v12m5.25 0h-5.25" /></svg>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm font-medium text-gray-500">Total Branches</p>
+                                    <p id="total-branches" class="text-2xl font-bold text-gray-800">...</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <div class="flex items-center">
+                                <div class="p-3 bg-blue-100 rounded-full">
+                                    <svg class="h-6 w-6 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h6m-6 2.25h6M16.5 16.5h6m-6 2.25h6m-6 2.25h6M16.5 13.5h6m-6-3.75h6m-19.5 0h19.5c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H2.25c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z" /></svg>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm font-medium text-gray-500">Total Accounts</p>
+                                    <p id="total-accounts" class="text-2xl font-bold text-gray-800">...</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <div class="flex items-center">
+                                <div class="p-3 bg-yellow-100 rounded-full">
+                                    <svg class="h-6 w-6 text-yellow-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818.879.659c.171.127.38.19.59.19h.09a1.65 1.65 0 0 0 1.056-.47l.256-.24c.34-.323.754-.5 1.192-.5h.091c.438 0 .852.177 1.192.5l.256.24c.27.253.629.47 1.056.47h.09c.21 0 .419-.063.59-.19l.879-.659M12 6a2.25 2.25 0 0 0-2.25 2.25v1.5a2.25 2.25 0 0 0 2.25 2.25m0-2.25a2.25 2.25 0 0 1 2.25-2.25v-1.5a2.25 2.25 0 0 1-2.25-2.25M12 6a2.25 2.25 0 0 0-2.25 2.25v1.5a2.25 2.25 0 0 0 2.25 2.25m0-2.25a2.25 2.25 0 0 1 2.25-2.25v-1.5a2.25 2.25 0 0 1-2.25-2.25" /></svg>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm font-medium text-gray-500">Active Loans</p>
+                                    <p id="active-loans" class="text-2xl font-bold text-gray-800">...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <!-- Recent Transactions -->
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <h2 class="text-xl font-semibold text-gray-700 mb-4">Recent Transactions</h2>
+                            <table class="w-full">
+                                <thead>
+                                    <tr class="border-b">
+                                        <th class="text-left text-sm font-medium text-gray-500 pb-2">UTR</th>
+                                        <th class="text-left text-sm font-medium text-gray-500 pb-2">Account ID</th>
+                                        <th class="text-left text-sm font-medium text-gray-500 pb-2">Amount</th>
+                                        <th class="text-left text-sm font-medium text-gray-500 pb-2">Type</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dashboard-transactions-table">
+                                    <!-- Rows will be injected by JS -->
+                                    <tr><td colspan="4" class="py-3 text-sm text-gray-500 text-center">Loading...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- Loans Overview -->
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <h2 class="text-xl font-semibold text-gray-700 mb-4">Loans Overview</h2>
+                            <table class="w-full">
+                                <thead>
+                                    <tr class="border-b">
+                                        <th class="text-left text-sm font-medium text-gray-500 pb-2">Customer ID</th>
+                                        <th class="text-left text-sm font-medium text-gray-500 pb-2">Type</th>
+                                        <th class="text-left text-sm font-medium text-gray-500 pb-2">Amount</th>
+                                        <th class="text-left text-sm font-medium text-gray-500 pb-2">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dashboard-loans-table">
+                                    <!-- Rows will be injected by JS -->
+                                    <tr><td colspan="4" class="py-3 text-sm text-gray-500 text-center">Loading...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Customers Page -->
+                <div id="customers-page" class="page-content-item hidden">
+                    <div class="mb-6">
+                        <div class="flex border-b border-gray-300">
+                            <button class="tab-link px-6 py-3 text-indigo-600 border-b-2 border-indigo-600 font-medium" data-tab="view-customers">View Customers</button>
+                            <button class="tab-link px-6 py-3 text-gray-500 hover:text-indigo-600 font-medium" data-tab="add-customer">Add Customer</button>
+                        </div>
+                    </div>
+
+                    <!-- View Customers Tab -->
+                    <div id="view-customers-tab" class="tab-content">
+                        <div class="bg-white p-6 rounded-lg shadow-md overflow-x-auto">
+                            <table class="w-full min-w-max">
+                                <thead>
+                                    <tr class="border-b">
+                                        <th class="text-left text-sm font-medium text-gray-500 p-3">ID</th>
+                                        <th class="text-left text-sm font-medium text-gray-500 p-3">Username</th>
+                                        <th class="text-left text-sm font-medium text-gray-500 p-3">Email</th>
+                                        <th class="text-left text-sm font-medium text-gray-500 p-3">Phone</th>
+                                        <th class="text-left text-sm font-medium text-gray-500 p-3">City</th>
+                                        <th class="text-left text-sm font-medium text-gray-500 p-3">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="customers-table-body">
+                                    <!-- Rows will be injected by JS -->
+                                    <tr><td colspan="6" class="p-3 text-sm text-gray-500 text-center">Loading...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Add Customer Tab -->
+                    <div id="add-customer-tab" class="tab-content hidden">
+                        <div class="bg-white p-8 rounded-lg shadow-md max-w-4xl">
+                            <form id="add-customer-form" class="space-y-6">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="username" class="block text-sm font-medium text-gray-700">Username</label>
+                                        <input type="text" name="username" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" required>
+                                    </div>
+                                    <div>
+                                        <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+                                        <input type="password" name="password" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" required>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+                                        <input type="email" name="email" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" required>
+                                    </div>
+                                    <div>
+                                        <label for="phone_number" class="block text-sm font-medium text-gray-700">Phone Number</label>
+                                        <input type="tel" name="phone_number" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" required>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="aadhar_number" class="block text-sm font-medium text-gray-700">Aadhar Number</label>
+                                    <input type="text" name="aadhar_number" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" required>
+                                </div>
+                                <div>
+                                    <label for="permanent_address" class="block text-sm font-medium text-gray-700">Permanent Address</label>
+                                    <input type="text" name="permanent_address" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                    <div>
+                                        <label for="city" class="block text-sm font-medium text-gray-700">City</label>
+                                        <input type="text" name="city" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                                    </div>
+                                    <div>
+                                        <label for="state" class="block text-sm font-medium text-gray-700">State</label>
+                                        <input type="text" name="state" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                                    </div>
+                                    <div>
+                                        <label for="country" class="block text-sm font-medium text-gray-700">Country</label>
+                                        <input type="text" name="country" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                    <div>
+                                        <label for="dob" class="block text-sm font-medium text-gray-700">Date of Birth (YYYY-MM-DD)</label>
+                                        <input type="text" name="dob" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="YYYY-MM-DD">
+                                    </div>
+                                    <div>
+                                        <label for="age" class="block text-sm font-medium text-gray-700">Age</label>
+                                        <input type="number" name="age" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                                    </div>
+                                    <div>
+                                        <label for="gender" class="block text-sm font-medium text-gray-700">Gender</label>
+                                        <select name="gender" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                                            <option>MALE</option>
+                                            <option>FEMALE</option>
+                                            <option>OTHER</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="father_name" class="block text-sm font-medium text-gray-700">Father's Name</label>
+                                        <input type="text" name="father_name" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                                    </div>
+                                    <div>
+                                        <label for="mother_name" class="block text-sm font-medium text-gray-700">Mother's Name</label>
+                                        <input type="text" name="mother_name" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                                    </div>
+                                </div>
+                                <div>
+                                    <button type="submit" class="w-full py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                                        Add Customer
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Branches Page -->
+                <div id="branches-page" class="page-content-item hidden">
+                    <div class="mb-6">
+                        <div class="flex border-b border-gray-300">
+                            <button class="tab-link px-6 py-3 text-indigo-600 border-b-2 border-indigo-600 font-medium" data-tab="view-branches">View Branches</button>
+                            <button class="tab-link px-6 py-3 text-gray-500 hover:text-indigo-600 font-medium" data-tab="add-branch">Add Branch</button>
+                        </div>
+                    </div>
+
+                    <!-- View Branches Tab -->
+                    <div id="view-branches-tab" class="tab-content">
+                        <div class="bg-white p-6 rounded-lg shadow-md overflow-x-auto">
+                            <table class="w-full min-w-max">
+                                <thead>
+                                    <tr class="border-b">
+                                        <th class="text-left text-sm font-medium text-gray-500 p-3">ID</th>
+                                        <th class="text-left text-sm font-medium text-gray-500 p-3">Branch Name</th>
+                                        <th class="text-left text-sm font-medium text-gray-500 p-3">Branch Code</th>
+                                        <th class="text-left text-sm font-medium text-gray-500 p-3">City</th>
+                                        <th class="text-left text-sm font-medium text-gray-500 p-3">Manager</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="branches-table-body">
+                                    <!-- Rows will be injected by JS -->
+                                    <tr><td colspan="5" class="p-3 text-sm text-gray-500 text-center">Loading...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Add Branch Tab -->
+                    <div id="add-branch-tab" class="tab-content hidden">
+                        <div class="bg-white p-8 rounded-lg shadow-md max-w-4xl">
+                            <form id="add-branch-form" class="space-y-6">
+                                <!-- Form fields from add_branch function -->
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="branch_name" class="block text-sm font-medium text-gray-700">Branch Name</label>
+                                        <input type="text" name="branch_name" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" required>
+                                    </div>
+                                    <div>
+                                        <label for="branch_code" class="block text-sm font-medium text-gray-700">Branch Code</label>
+                                        <input type="text" name="branch_code" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" required>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="bank_name" class="block text-sm font-medium text-gray-700">Bank Name</label>
+                                        <input type="text" name="bank_name" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" required>
+                                    </div>
+                                    <div>
+                                        <label for="ifsc_code" class="block text-sm font-medium text-gray-700">IFSC Code</label>
+                                        <input type="text" name="ifsc_code" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" required>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="address" class="block text-sm font-medium text-gray-700">Address</label>
+                                    <input type="text" name="address" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                    <div>
+                                        <label for="city_branch" class="block text-sm font-medium text-gray-700">City</label>
+                                        <input type="text" name="city" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                                    </div>
+                                    <div>
+                                        <label for="state_branch" class="block text-sm font-medium text-gray-700">State</label>
+                                        <input type="text" name="state" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                                    </div>
+                                    <div>
+                                        <label for="country_branch" class="block text-sm font-medium text-gray-700">Country</label>
+                                        <input type="text" name="country" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="phone_branch" class="block text-sm font-medium text-gray-700">Phone Number</label>
+                                        <input type="tel" name="phone_number" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                                    </div>
+                                    <div>
+                                        <label for="email_branch" class="block text-sm font-medium text-gray-700">Email</label>
+                                        <input type="email" name="email" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="manager_name" class="block text-sm font-medium text-gray-700">Manager Name</label>
+                                    <input type="text" name="manager_name" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                                </div>
+                                <div>
+                                    <button type="submit" class="w-full py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                                        Add Branch
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accounts Page -->
+                <div id="accounts-page" class="page-content-item hidden">
+                    <div class="mb-6">
+                        <div class="flex border-b border-gray-300">
+                            <button class="tab-link px-6 py-3 text-indigo-600 border-b-2 border-indigo-600 font-medium" data-tab="view-accounts">View Accounts</button>
+                            <button class="tab-link px-6 py-3 text-gray-500 hover:text-indigo-600 font-medium" data-tab="add-account">Add Account</button>
+                        </div>
+                    </div>
+
+                    <!-- View Accounts Tab -->
+                    <div id="view-accounts-tab" class="tab-content">
+                        <div class="bg-white p-6 rounded-lg shadow-md overflow-x-auto">
+                            <table class="w-full min-w-max">
+                                <thead>
+                                    <tr class="border-b">
+                                        <th class="text-left text-sm font-medium text-gray-500 p-3">Account ID</th>
+                                        <th class="text-left text-sm font-medium text-gray-500 p-3">Customer ID</th>
+                                        <th class="text-left text-sm font-medium text-gray-500 p-3">Acc Number</th>
+                                        <th class="text-left text-sm font-medium text-gray-500 p-3">Acc Holder</th>
+                                        <th class="text-left text-sm font-medium text-gray-500 p-3">Type</th>
+                                        <th class="text-left text-sm font-medium text-gray-500 p-3">Balance</th>
+                                        <th class="text-left text-sm font-medium text-gray-500 p-3">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="accounts-table-body">
+                                    <!-- Rows will be injected by JS -->
+                                    <tr><td colspan="7" class="p-3 text-sm text-gray-500 text-center">Loading...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Add Account Tab -->
+                    <div id="add-account-tab" class="tab-content hidden">
+                        <div class="bg-white p-8 rounded-lg shadow-md max-w-4xl">
+                            <form id="add-account-form" class="space-y-6">
+                                <!-- Form fields from add_account function -->
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="customer_id" class="block text-sm font-medium text-gray-700">Customer ID</label>
+                                        <input type="number" name="customer_id" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" required>
+                                    </div>
+                                    <div>
+                                        <label for="branch_id" class="block text-sm font-medium text-gray-700">Branch ID</label>
+                                        <input type="number" name="branch_id" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="account_type" class="block text-sm font-medium text-gray-700">Account Type</label>
+                                        <select name="account_type" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                                            <option>SAVINGS</option>
+                                            <option>CURRENT</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="account_number" class="block text-sm font-medium text-gray-700">Account Number</label>
+                                        <input type="text" name="account_number" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" required>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="bank_name_acc" class="block text-sm font-medium text-gray-700">Bank Name</label>
+                                        <input type="text" name="bank_name" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                                    </div>
+                                    <div>
+                                        <label for="branch_name_acc" class="block text-sm font-medium text-gray-700">Branch Name</label>
+                                        <input type="text" name="branch_name" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="name_on_account" class="block text-sm font-medium text-gray-700">Name on Account</label>
+                                    <input type="text" name="name_on_account" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="balance" class="block text-sm font-medium text-gray-700">Balance</label>
+                                        <input type="number" step="0.01" name="balance" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                                    </div>
+                                    <div>
+                                        <label for="saving_amount" class="block text-sm font-medium text-gray-700">Saving Amount</label>
+                                        <input type="number" step="0.01" name="saving_amount" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="ifsc_code_acc" class="block text-sm font-medium text-gray-700">IFSC Code</label>
+                                        <input type="text" name="ifsc_code" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                                    </div>
+                                    <div>
+                                        <label for="linked_phone" class="block text-sm font-medium text-gray-700">Linked Phone</label>
+                                        <input type="tel" name="linked_phone" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                                    </div>
+                                </div>
+                                <div>
+                                    <button type="submit" class="w-full py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                                        Add Account
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transactions Page -->
+                <div id="transactions-page" class="page-content-item hidden">
+                    <div class="mb-6">
+                        <div class="flex border-b border-gray-300">
+                            <button class="tab-link px-6 py-3 text-indigo-600 border-b-2 border-indigo-600 font-medium" data-tab="view-transactions">View Transactions</button>
+                            <button class="tab-link px-6 py-3 text-gray-500 hover:text-indigo-600 font-medium" data-tab="add-transaction">Add Transaction</button>
+                        </div>
+                    </div>
+                    
+                    <!-- View Transactions Tab -->
+                    <div id="view-transactions-tab" class="tab-content">
+                        <div class="bg-white p-6 rounded-lg shadow-md overflow-x-auto">
+                            <table class="w-full min-w-max">
+                                <thead>
+                                    <tr class="border-b">
+                                        <th class="text-left text-sm font-medium text-gray-500 p-3">ID</th>
+                                        <th class="text-left text-sm font-medium text-gray-500 p-3">UTR</th>
+                                        <th class="text-left text-sm font-medium text-gray-500 p-3">Account ID</th>
+                                        <th class="text-left text-sm font-medium text-gray-500 p-3">Amount</th>
+                                        <th class="text-left text-sm font-medium text-gray-500 p-3">Date</th>
+                                        <th class="text-left text-sm font-medium text-gray-500 p-3">Type</th>
+                                        <th class="text-left text-sm font-medium text-gray-500 p-3">Mode</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="transactions-table-body">
+                                    <!-- Rows will be injected by JS -->
+                                    <tr><td colspan="7" class="p-3 text-sm text-gray-500 text-center">Loading...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Add Transaction Tab -->
+                    <div id="add-transaction-tab" class="tab-content hidden">
+                        <div class="bg-white p-8 rounded-lg shadow-md max-w-4xl">
+                            <form id="add-transaction-form" class="space-y-6">
+                                <!-- Form fields from add_transaction function -->
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="utr_number" class="block text-sm font-medium text-gray-700">UTR Number</label>
+                                        <input type="text" name="utr_number" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" required>
+                                    </div>
+                                    <div>
+                                        <label for="account_id_trans" class="block text-sm font-medium text-gray-700">Account ID</label>
+                                        <input type="number" name="account_id" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" required>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="transaction_type" class="block text-sm font-medium text-gray-700">Transaction Type</label>
+                                        <select name="transaction_type" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                                            <option>DEPOSIT</option>
+                                            <option>WITHDRAWAL</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="mode_of_transaction" class="block text-sm font-medium text-gray-700">Mode of Transaction</label>
+                                        <select name="mode_of_transaction" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                                            <option>CREDIT</option>
+                                            <option>DEBIT</option>
+                                            <option>UPI</option>
+                                            <option>QR_CODE</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="transaction_amount" class="block text-sm font-medium text-gray-700">Transaction Amount</label>
+                                        <input type="number" step="0.01" name="transaction_amount" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" required>
+                                    </div>
+                                    <div>
+                                        <label for="balance_amount" class="block text-sm font-medium text-gray-700">Balance After Transaction</label>
+                                        <input type="number" step="0.01" name="balance_amount" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="transaction_date" class="block text-sm font-medium text-gray-700">Transaction Date (YYYY-MM-DD HH:MM:SS)</label>
+                                        <input type="text" name="transaction_date" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="Optional: YYYY-MM-DD HH:MM:SS">
+                                    </div>
+                                    <div>
+                                        <label for="debited_date" class="block text-sm font-medium text-gray-700">Debited Date (Optional)</label>
+                                        <input type="text" name="debited_date" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="Optional: YYYY-MM-DD HH:MM:SS">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="receiver_name" class="block text-sm font-medium text-gray-700">Receiver Name</label>
+                                    <input type="text" name="receiver_name" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                                </div>
+                                <div>
+                                    <label for="description" class="block text-sm font-medium text-gray-700">Description</label>
+                                    <textarea name="description" rows="3" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"></textarea>
+                                </div>
+                                <div>
+                                    <button type="submit" class="w-full py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                                        Add Transaction
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Loans Page -->
+                <div id="loans-page" class="page-content-item hidden">
+                    <div class="mb-6">
+                        <div class="flex border-b border-gray-300">
+                            <button class="tab-link px-6 py-3 text-indigo-600 border-b-2 border-indigo-600 font-medium" data-tab="view-loans">View Loans</button>
+                            <button class="tab-link px-6 py-3 text-gray-500 hover:text-indigo-600 font-medium" data-tab="add-loan">Add Loan</button>
+                        </div>
+                    </div>
+                    
+                    <!-- View Loans Tab -->
+                    <div id="view-loans-tab" class="tab-content">
+                        <div class="bg-white p-6 rounded-lg shadow-md overflow-x-auto">
+                            <table class="w-full min-w-max">
+                                <thead>
+                                    <tr class="border-b">
+                                        <th class="text-left text-sm font-medium text-gray-500 p-3">Loan ID</th>
+                                        <th class="text-left text-sm font-medium text-gray-500 p-3">Customer ID</th>
+                                        <th class="text-left text-sm font-medium text-gray-500 p-3">Branch ID</th>
+                                        <th class="text-left text-sm font-medium text-gray-500 p-3">Loan Type</th>
+                                        <th class="text-left text-sm font-medium text-gray-500 p-3">Amount</th>
+                                        <th class="text-left text-sm font-medium text-gray-500 p-3">Rate</th>
+                                        <th class="text-left text-sm font-medium text-gray-500 p-3">EMI</th>
+                                        <th class="text-left text-sm font-medium text-gray-500 p-3">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="loans-table-body">
+                                    <!-- Rows will be injected by JS -->
+                                    <tr><td colspan="8" class="p-3 text-sm text-gray-500 text-center">Loading...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Add Loan Tab -->
+                    <div id="add-loan-tab" class="tab-content hidden">
+                        <div class="bg-white p-8 rounded-lg shadow-md max-w-4xl">
+                            <form id="add-loan-form" class="space-y-6">
+                                <!-- Form fields from add_loan function -->
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="customer_id_loan" class="block text-sm font-medium text-gray-700">Customer ID</label>
+                                        <input type="number" name="customer_id" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" required>
+                                    </div>
+                                    <div>
+                                        <label for="branch_id_loan" class="block text-sm font-medium text-gray-700">Branch ID</label>
+                                        <input type="number" name="branch_id" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="loan_type" class="block text-sm font-medium text-gray-700">Loan Type</label>
+                                        <select name="loan_type" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                                            <option>PERSONAL</option>
+                                            <option>HOME</option>
+                                            <option>CAR</option>
+                                            <option>EDUCATION</option>
+                                            <option>BUSINESS</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="status_loan" class="block text-sm font-medium text-gray-700">Status</label>
+                                        <select name="status" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                                            <option>PENDING</option>
+                                            <option>APPROVED</option>
+                                            <option>REJECTED</option>
+                                            <option>CLOSED</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                    <div>
+                                        <label for="loan_amount" class="block text-sm font-medium text-gray-700">Loan Amount</label>
+                                        <input type="number" step="0.01" name="loan_amount" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" required>
+                                    </div>
+                                    <div>
+                                        <label for="interest_rate" class="block text-sm font-medium text-gray-700">Interest Rate (%)</label>
+                                        <input type="number" step="0.01" name="interest_rate" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" required>
+                                    </div>
+                                    <div>
+                                        <label for="emi_amount" class="block text-sm font-medium text-gray-700">EMI Amount</label>
+                                        <input type="number" step="0.01" name="emi_amount" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="start_date" class="block text-sm font-medium text-gray-700">Start Date (YYYY-MM-DD)</label>
+                                        <input type="text" name="start_date" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="YYYY-MM-DD" required>
+                                    </div>
+                                    <div>
+                                        <label for="end_date" class="block text-sm font-medium text-gray-700">End Date (Optional)</label>
+                                        <input type="text" name="end_date" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="YYYY-MM-DD">
+                                    </div>
+                                </div>
+                                <div>
+                                    <button type="submit" class="w-full py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                                        Add Loan
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Custom Modal for Alerts -->
+    <div id="alert-modal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full z-50">
+        <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+            <div class="mt-3 text-center">
+                <div id="alert-icon" class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-green-100">
+                    <!-- Icon will be set by JS -->
+                </div>
+                <h3 id="alert-title" class="text-lg leading-6 font-medium text-gray-900">Success!</h3>
+                <div class="mt-2 px-7 py-3">
+                    <p id="alert-message" class="text-sm text-gray-500">Your action was completed successfully.</p>
+                </div>
+                <div class="items-center px-4 py-3">
+                    <button id="alert-ok-btn" class="px-4 py-2 bg-indigo-600 text-white text-base font-medium rounded-md w-full shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        OK
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Main script for API calls and navigation -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pages = document.querySelectorAll('.page-content-item');
+            const pageTitle = document.getElementById('page-title');
+            
+            const API_BASE_URL = 'http://127.0.0.1:5000/api';
+
+            // --- Alert Modal Logic ---
+            const alertModal = document.getElementById('alert-modal');
+            const alertTitle = document.getElementById('alert-title');
+            const alertMessage = document.getElementById('alert-message');
+            const alertIcon = document.getElementById('alert-icon');
+            const alertOkBtn = document.getElementById('alert-ok-btn');
+
+            alertOkBtn.addEventListener('click', () => {
+                alertModal.classList.add('hidden');
+            });
+
+            function showAlert(title, message, isError = false) {
+                alertTitle.textContent = title;
+                alertMessage.textContent = message;
+                
+                if (isError) {
+                    alertIcon.innerHTML = `<svg class="h-6 w-6 text-red-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.374c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" /></svg>`;
+                    alertIcon.className = "mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-red-100";
+                    alertOkBtn.className = "px-4 py-2 bg-red-600 text-white text-base font-medium rounded-md w-full shadow-sm hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500";
+                } else {
+                    alertIcon.innerHTML = `<svg class="h-6 w-6 text-green-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>`;
+                    alertIcon.className = "mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-green-100";
+                    alertOkBtn.className = "px-4 py-2 bg-indigo-600 text-white text-base font-medium rounded-md w-full shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500";
+                }
+                
+                alertModal.classList.remove('hidden');
+            }
+
+            // --- Helper Functions ---
+            const formatCurrency = (val) => val ? `₹${Number(val).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : 'N/A';
+            const formatDate = (val) => val ? new Date(val).toLocaleString() : 'N/A';
+            
+            function getStatusBadge(status) {
+                if (status === 'ACTIVE' || status === 'APPROVED') {
+                    return `<span class="px-2 py-1 text-xs font-semibold text-green-800 bg-green-100 rounded-full">${status}</span>`;
+                } else if (status === 'INACTIVE' || status === 'REJECTED') {
+                    return `<span class="px-2 py-1 text-xs font-semibold text-red-800 bg-red-100 rounded-full">${status}</span>`;
+                } else if (status === 'PENDING') {
+                    return `<span class="px-2 py-1 text-xs font-semibold text-yellow-800 bg-yellow-100 rounded-full">${status}</span>`;
+                } else {
+                    return `<span class="px-2 py-1 text-xs font-semibold text-gray-800 bg-gray-200 rounded-full">${status}</span>`;
+                }
+            }
+
+            async function fetchData(endpoint) {
+                try {
+                    const response = await fetch(`${API_BASE_URL}/${endpoint}`);
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return await response.json();
+                } catch (error) {
+                    console.error(`Error fetching ${endpoint}:`, error);
+                    showAlert('Fetch Error', `Could not load data from ${endpoint}. Is the server running?`, true);
+                    return [];
+                }
+            }
+
+            async function postData(endpoint, data) {
+                try {
+                    const response = await fetch(`${API_BASE_URL}/${endpoint}`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(data),
+                    });
+
+                    const result = await response.json();
+
+                    if (response.ok) {
+                        showAlert('Success', result.message || 'Operation successful.');
+                        return true;
+                    } else {
+                        showAlert('Error', result.error || 'An unknown error occurred.', true);
+                        return false;
+                    }
+                } catch (error) {
+                    console.error(`Error posting to ${endpoint}:`, error);
+                    showAlert('Network Error', `Could not connect to the API. Is the server running?`, true);
+                    return false;
+                }
+            }
+
+            // --- Data Loading and Rendering ---
+
+            // Customers
+            function renderCustomerTable(customers) {
+                const tableBody = document.getElementById('customers-table-body');
+                if (customers.length === 0) {
+                    tableBody.innerHTML = `<tr><td colspan="6" class="p-3 text-sm text-gray-500 text-center">No customers found.</td></tr>`;
+                    return;
+                }
+                tableBody.innerHTML = customers.map(c => `
+                    <tr class="border-b">
+                        <td class="p-3 text-sm text-gray-700">${c.customer_id}</td>
+                        <td class="p-3 text-sm text-gray-700">${c.username}</td>
+                        <td class="p-3 text-sm text-gray-700">${c.email}</td>
+                        <td class="p-3 text-sm text-gray-700">${c.phone_number}</td>
+                        <td class="p-3 text-sm text-gray-700">${c.city}</td>
+                        <td class="p-3 text-sm">${getStatusBadge(c.status)}</td>
+                    </tr>
+                `).join('');
+            }
+            async function loadCustomers() {
+                const data = await fetchData('customers');
+                renderCustomerTable(data);
+                document.getElementById('total-customers').textContent = data.length;
+            }
+
+            // Branches
+            function renderBranchTable(branches) {
+                const tableBody = document.getElementById('branches-table-body');
+                if (branches.length === 0) {
+                    tableBody.innerHTML = `<tr><td colspan="5" class="p-3 text-sm text-gray-500 text-center">No branches found.</td></tr>`;
+                    return;
+                }
+                tableBody.innerHTML = branches.map(b => `
+                    <tr class="border-b">
+                        <td class="p-3 text-sm text-gray-700">${b.branch_id}</td>
+                        <td class="p-3 text-sm text-gray-700">${b.branch_name}</td>
+                        <td class="p-3 text-sm text-gray-700">${b.branch_code}</td>
+                        <td class="p-3 text-sm text-gray-700">${b.city}</td>
+                        <td class="p-3 text-sm text-gray-700">${b.manager_name}</td>
+                    </tr>
+                `).join('');
+            }
+            async function loadBranches() {
+                const data = await fetchData('branches');
+                renderBranchTable(data);
+                document.getElementById('total-branches').textContent = data.length;
+            }
+
+            // Accounts
+            function renderAccountTable(accounts) {
+                const tableBody = document.getElementById('accounts-table-body');
+                if (accounts.length === 0) {
+                    tableBody.innerHTML = `<tr><td colspan="7" class="p-3 text-sm text-gray-500 text-center">No accounts found.</td></tr>`;
+                    return;
+                }
+                tableBody.innerHTML = accounts.map(a => `
+                    <tr class="border-b">
+                        <td class="p-3 text-sm text-gray-700">${a.account_id}</td>
+                        <td class="p-3 text-sm text-gray-700">${a.customer_id}</td>
+                        <td class="p-3 text-sm text-gray-700">${a.account_number}</td>
+                        <td class="p-3 text-sm text-gray-700">${a.name_on_account}</td>
+                        <td class="p-3 text-sm text-gray-700">${a.account_type}</td>
+                        <td class="p-3 text-sm text-gray-700">${formatCurrency(a.balance)}</td>
+                        <td class="p-3 text-sm">${getStatusBadge(a.status)}</td>
+                    </tr>
+                `).join('');
+            }
+            async function loadAccounts() {
+                const data = await fetchData('accounts');
+                renderAccountTable(data);
+                document.getElementById('total-accounts').textContent = data.length;
+            }
+
+            // Transactions
+            function renderTransactionTable(transactions) {
+                const tableBody = document.getElementById('transactions-table-body');
+                if (transactions.length === 0) {
+                    tableBody.innerHTML = `<tr><td colspan="7" class="p-3 text-sm text-gray-500 text-center">No transactions found.</td></tr>`;
+                    return;
+                }
+                tableBody.innerHTML = transactions.map(t => `
+                    <tr class="border-b">
+                        <td class="p-3 text-sm text-gray-700">${t.transaction_id}</td>
+                        <td class="p-3 text-sm text-gray-700">${t.utr_number}</td>
+                        <td class="p-3 text-sm text-gray-700">${t.account_id}</td>
+                        <td class="p-3 text-sm ${t.transaction_type === 'DEPOSIT' ? 'text-green-600' : 'text-red-600'}">${formatCurrency(t.transaction_amount)}</td>
+                        <td class="p-3 text-sm text-gray-700">${formatDate(t.transaction_date)}</td>
+                        <td class="p-3 text-sm text-gray-700">${t.transaction_type}</td>
+                        <td class="p-3 text-sm text-gray-700">${t.mode_of_transaction}</td>
+                    </tr>
+                `).join('');
+            }
+            function renderDashboardTransactionTable(transactions) {
+                const tableBody = document.getElementById('dashboard-transactions-table');
+                if (transactions.length === 0) {
+                    tableBody.innerHTML = `<tr><td colspan="4" class="py-3 text-sm text-gray-500 text-center">No transactions found.</td></tr>`;
+                    return;
+                }
+                // Show last 4 transactions
+                tableBody.innerHTML = transactions.slice(-4).reverse().map(t => `
+                    <tr class="border-b">
+                        <td class="py-3 text-sm text-gray-700">${t.utr_number}</td>
+                        <td class="py-3 text-sm text-gray-700">${t.account_id}</td>
+                        <td class="py-3 text-sm ${t.transaction_type === 'DEPOSIT' ? 'text-green-600' : 'text-red-600'}">${formatCurrency(t.transaction_amount)}</td>
+                        <td class="py-3 text-sm text-gray-700">${t.transaction_type}</td>
+                    </tr>
+                `).join('');
+            }
+            async function loadTransactions() {
+                const data = await fetchData('transactions');
+                renderTransactionTable(data);
+                renderDashboardTransactionTable(data);
+            }
+
+            // Loans
+            function renderLoanTable(loans) {
+                const tableBody = document.getElementById('loans-table-body');
+                if (loans.length === 0) {
+                    tableBody.innerHTML = `<tr><td colspan="8" class="p-3 text-sm text-gray-500 text-center">No loans found.</td></tr>`;
+                    return;
+                }
+                tableBody.innerHTML = loans.map(l => `
+                    <tr class="border-b">
+                        <td class="p-3 text-sm text-gray-700">${l.loan_id}</td>
+                        <td class="p-3 text-sm text-gray-700">${l.customer_id}</td>
+                        <td class="p-3 text-sm text-gray-700">${l.branch_id}</td>
+                        <td class="p-3 text-sm text-gray-700">${l.loan_type}</td>
+                        <td class="p-3 text-sm text-gray-700">${formatCurrency(l.loan_amount)}</td>
+                        <td class="p-3 text-sm text-gray-700">${l.interest_rate}%</td>
+                        <td class="p-3 text-sm text-gray-700">${formatCurrency(l.emi_amount)}</td>
+                        <td class="p-3 text-sm">${getStatusBadge(l.status)}</td>
+                    </tr>
+                `).join('');
+            }
+            function renderDashboardLoanTable(loans) {
+                const tableBody = document.getElementById('dashboard-loans-table');
+                 if (loans.length === 0) {
+                    tableBody.innerHTML = `<tr><td colspan="4" class="py-3 text-sm text-gray-500 text-center">No loans found.</td></tr>`;
+                    return;
+                }
+                // Show last 4 loans
+                tableBody.innerHTML = loans.slice(-4).reverse().map(l => `
+                    <tr class="border-b">
+                        <td class="py-3 text-sm text-gray-700">${l.customer_id}</td>
+                        <td class="py-3 text-sm text-gray-700">${l.loan_type}</td>
+                        <td class="py-3 text-sm text-gray-700">${formatCurrency(l.loan_amount)}</td>
+                        <td class="py-3 text-sm">${getStatusBadge(l.status)}</td>
+                    </tr>
+                `).join('');
+            }
+            async function loadLoans() {
+                const data = await fetchData('loans');
+                renderLoanTable(data);
+                renderDashboardLoanTable(data);
+                document.getElementById('active-loans').textContent = data.filter(l => l.status === 'APPROVED' || l.status === 'PENDING').length;
+            }
+
+            // --- Initial Data Load (Dashboard) ---
+            function loadDashboard() {
+                loadCustomers();
+                loadBranches();
+                loadAccounts();
+                loadTransactions();
+                loadLoans();
+            }
+            loadDashboard(); // Load on page start
+
+            
+            // --- Page Navigation (Sidebar) ---
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const pageId = this.getAttribute('data-page');
+                    
+                    // Update Page Title
+                    pageTitle.textContent = this.querySelector('span:last-child').textContent;
+                    
+                    // Hide all pages
+                    pages.forEach(page => {
+                        page.classList.add('hidden');
+                    });
+                    
+                    // Show target page
+                    const targetPage = document.getElementById(pageId + '-page');
+                    if (targetPage) {
+                        targetPage.classList.remove('hidden');
+                    }
+                    
+                    // Update active link style
+                    navLinks.forEach(nav => {
+                        nav.classList.remove('bg-indigo-100', 'text-indigo-600');
+                        nav.classList.add('text-gray-600');
+                    });
+                    this.classList.add('bg-indigo-100', 'text-indigo-600');
+                    this.classList.remove('text-gray-600');
+
+                    // Load data for the page
+                    if(pageId === 'customers') loadCustomers();
+                    if(pageId === 'branches') loadBranches();
+                    if(pageId === 'accounts') loadAccounts();
+                    if(pageId === 'transactions') loadTransactions();
+                    if(pageId === 'loans') loadLoans();
+                    if(pageId === 'dashboard') loadDashboard();
+                });
+            });
+
+            // --- Tab Navigation (Within Pages) ---
+            const tabContainers = document.querySelectorAll('.page-content-item');
+            
+            tabContainers.forEach(container => {
+                const tabLinks = container.querySelectorAll('.tab-link');
+                const tabContents = container.querySelectorAll('.tab-content');
+                
+                tabLinks.forEach(link => {
+                    link.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        const tabId = this.getAttribute('data-tab');
+                        
+                        // Hide all tab contents in this container
+                        tabContents.forEach(content => {
+                            content.classList.add('hidden');
+                        });
+                        
+                        // Show target tab content
+                        const targetContent = container.querySelector('#' + tabId + '-tab');
+                        if (targetContent) {
+                            targetContent.classList.remove('hidden');
+                        }
+                        
+                        // Update active tab style
+                        tabLinks.forEach(tab => {
+                            tab.classList.remove('text-indigo-600', 'border-indigo-600');
+                            tab.classList.add('text-gray-500');
+                        });
+                        this.classList.add('text-indigo-600', 'border-indigo-600');
+                        this.classList.remove('text-gray-500');
+                    });
+                });
+            });
+            
+            // --- Form Submission ---
+            
+            // Helper to handle all form submissions
+            async function handleFormSubmit(form, endpoint, loadDataCallback) {
+                const formData = new FormData(form);
+                
+                // Convert FormData to a plain object, handling types
+                const data = {};
+                formData.forEach((value, key) => {
+                    // Check if key is for a number field
+                    const input = form.querySelector(`[name="${key}"]`);
+                    if (input && input.type === 'number') {
+                        data[key] = value === '' ? null : Number(value);
+                    } else {
+                        data[key] = value === '' ? null : value;
+                    }
+                });
+
+                console.log(`Submitting to ${endpoint}:`, data);
+                
+                const success = await postData(endpoint, data);
+                if (success) {
+                    form.reset();
+                    // Reload data in the corresponding table
+                    if (loadDataCallback) {
+                        loadDataCallback();
+                    }
+                    // Optionally switch back to the "View" tab
+                    const viewTabButton = form.closest('.page-content-item').querySelector('.tab-link[data-tab^="view-"]');
+                    if (viewTabButton) {
+                        viewTabButton.click();
+                    }
+                }
+            }
+
+            // Add Customer
+            document.getElementById('add-customer-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                handleFormSubmit(this, 'customer', loadCustomers);
+            });
+
+            // Add Branch
+            document.getElementById('add-branch-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                handleFormSubmit(this, 'branch', loadBranches);
+            });
+
+            // Add Account
+            document.getElementById('add-account-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                handleFormSubmit(this, 'account', loadAccounts);
+            });
+
+            // Add Transaction
+            document.getElementById('add-transaction-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                handleFormSubmit(this, 'transaction', loadTransactions);
+            });
+
+            // Add Loan
+            document.getElementById('add-loan-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                handleFormSubmit(this, 'loan', loadLoans);
+            });
+        });
+    </script>
+</body>
+</html>
